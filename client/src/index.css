@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Canvas & ink */
+  --color-canvas: #fafaf9;
+  --color-canvas-raised: #ffffff;
+  --color-ink: #1c1b1a;
+  --color-ink-muted: #6b6862;
+  --color-ink-faint: #9b9690;
+  --color-border: #e8e5df;
+  --color-border-strong: #d6d2c9;
+
+  /* Signal colors (sparing use) */
+  --color-signal: #d2451e;
+  --color-signal-soft: #fbe9e2;
+  --color-success: #2d6a4f;
+  --color-success-soft: #e3f0e9;
+  --color-progress: #b8860b;
+  --color-progress-soft: #fbf1de;
+  --color-info: #3a5a78;
+  --color-info-soft: #e8eef3;
+
+  /* Type */
+  --font-display: 'Sora', 'system-ui', sans-serif;
+  --font-body: 'Inter', 'system-ui', sans-serif;
+  --font-mono: 'JetBrains Mono', 'ui-monospace', monospace;
+
+  --radius-card: 10px;
+  --radius-control: 7px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-info);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-signal-soft);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
